@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>动物杀 · 卡牌对战</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- ========== 大厅 ========== -->
+  <section id="lobby" class="lobby">
+    <div class="lobby-bg" aria-hidden="true">
+      <span>🦖</span><span>🐻</span><span>🦐</span><span>🐷</span><span>💨</span>
+      <span>🐕</span><span>🧢</span><span>🦷</span><span>🍑</span><span>⚔️</span>
+    </div>
+    <h1 class="title">🦖 动物杀</h1>
+    <p class="subtitle">双人回合制卡牌对战 · 猜拳夺行动权</p>
+
+    <div class="panel">
+      <button id="btnCreate" class="btn btn-primary btn-lg">＋ 创建房间</button>
+      <div class="join-row">
+        <input id="roomCodeInput" class="input" maxlength="4" placeholder="输入4位房间码">
+        <button id="btnJoin" class="btn btn-lg">加入</button>
+      </div>
+      <div id="roomStatus" class="status">未连接服务器…</div>
+      <button id="btnReady" class="btn btn-primary btn-lg" disabled style="display:none">✓ 准备</button>
+      <div class="lobby-tools">
+        <button id="btnMuteLobby" class="btn btn-small" title="开关音效">🔊 音效开</button>
+        <button id="btnHelpLobby" class="btn btn-small" title="玩法说明">📖 玩法说明</button>
+        <a class="btn btn-small" href="/stats" title="对局数据统计">📊 对局统计</a>
+      </div>
+    </div>
+
+    <div class="lobby-guide">
+      <h3>怎么玩？</h3>
+      <ol>
+        <li><b>开房间</b>：创建房间，或输入朋友的房间码加入</li>
+        <li><b>准备</b>：两人到齐后各自点「准备」</li>
+        <li><b>选角</b>：各从随机 3 名角色中挑 1 名出战</li>
+        <li><b>猜拳</b>：每回合 15 秒出拳，赢的人获得行动权！</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ========== 战局 ========== -->
+  <section id="battle" class="battle hidden">
+    <header class="battle-header">
+      <span class="header-left">
+        <span class="room-code">房间 <b id="headerCode">----</b></span>
+        <span id="headerRound" class="round-badge hidden">第 0 回合</span>
+      </span>
+      <span id="headerStatus" class="status">等待开局…</span>
+      <span class="header-actions">
+        <button id="btnMute" class="btn btn-small" title="开关音效">🔊</button>
+        <button id="btnHelp" class="btn btn-small" title="玩法说明">📖</button>
+        <button id="btnTaunt" class="btn btn-small" title="发送嘲讽">😈 嘲讽</button>
+        <button id="btnSurrender" class="btn btn-small btn-danger" title="认输并结束本局">🏳️ 投降</button>
+        <button id="btnLeave" class="btn btn-small">退出</button>
+      </span>
+      <div id="tauntMenu" class="taunt-menu hidden">
+        <button class="taunt-opt" data-taunt="菜就多练"><span class="taunt-num">1</span>菜就多练</button>
+        <button class="taunt-opt" data-taunt="投了吧，别浪费我的时间"><span class="taunt-num">2</span>投了吧，别浪费我的时间</button>
+        <button class="taunt-opt" data-taunt="你要醒醒哦"><span class="taunt-num">3</span>你要醒醒哦</button>
+      </div>
+    </header>
+
+    <main class="board">
+      <!-- 左方玩家 -->
+      <div class="player-panel" id="panel0">
+        <div class="player-head">
+          <div class="avatar" id="avatar0">🎭</div>
+          <div class="head-text">
+            <div class="player-name" id="pname0">玩家A</div>
+            <div class="me-tag" id="meTag0"></div>
+          </div>
+        </div>
+        <div class="hp-row"><span class="label">生命</span><div class="hp-bar"><i id="hp0"></i></div><span id="hpText0" class="hp-text"></span></div>
+        <div class="stat-row stat-atk"><span class="stat-label">⚔️ 攻击</span><b id="atk0"></b></div>
+        <div class="stat-row stat-shield"><span class="stat-label">🛡 护盾</span><b id="shield0"></b></div>
+        <div class="stat-row stat-charge"><span class="stat-label">🔋 蓄力</span><b id="charge0"></b></div>
+        <div id="statusChips0" class="chips"></div>
+        <div class="card-box skill-card">
+          <div class="card-title">主动技能</div>
+          <div class="card-name" id="skillName0"></div>
+          <div class="card-desc" id="skillDesc0"></div>
+        </div>
+        <div class="card-box hand">
+          <div class="card-title">技能手牌</div>
+          <div class="card-name" id="handName0"></div>
+          <div class="card-desc" id="handDesc0"></div>
+        </div>
+      </div>
+
+      <!-- 中央：阶段 + 倒计时 + 操作 -->
+      <div class="center">
+        <div class="phase-box">
+          <div id="phaseText" class="phase-text">—</div>
+          <div id="phaseSub" class="phase-sub"></div>
+          <div id="countdown" class="countdown hidden"><span>5</span></div>
+        </div>
+
+        <div id="rpsPanel" class="action-panel hidden">
+          <div class="action-title">⚡ 请出拳</div>
+          <div class="rps-btns">
+            <button class="btn rps-btn" data-choice="rock"><span class="rps-emoji">🪨</span><span class="rps-name">石头</span></button>
+            <button class="btn rps-btn" data-choice="scissors"><span class="rps-emoji">✂️</span><span class="rps-name">剪刀</span></button>
+            <button class="btn rps-btn" data-choice="paper"><span class="rps-emoji">📄</span><span class="rps-name">布</span></button>
+          </div>
+          <div id="rpsResult" class="rps-result"></div>
+        </div>
+
+        <div id="actionPanel" class="action-panel hidden">
+          <div class="action-title">选择行动</div>
+          <div class="action-btns">
+            <button class="btn action-btn" data-action="attack">⚔️ 普通攻击</button>
+            <button class="btn action-btn" data-action="skill">✨ 释放技能</button>
+            <button class="btn action-btn" data-action="card">🃏 使用手牌</button>
+            <button class="btn action-btn" data-action="charge" style="display:none">🔋 蓄力跳过</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右方玩家 -->
+      <div class="player-panel" id="panel1">
+        <div class="player-head">
+          <div class="avatar" id="avatar1">🎭</div>
+          <div class="head-text">
+            <div class="player-name" id="pname1">玩家B</div>
+            <div class="me-tag" id="meTag1"></div>
+          </div>
+        </div>
+        <div class="hp-row"><span class="label">生命</span><div class="hp-bar"><i id="hp1"></i></div><span id="hpText1" class="hp-text"></span></div>
+        <div class="stat-row stat-atk"><span class="stat-label">⚔️ 攻击</span><b id="atk1"></b></div>
+        <div class="stat-row stat-shield"><span class="stat-label">🛡 护盾</span><b id="shield1"></b></div>
+        <div class="stat-row stat-charge"><span class="stat-label">🔋 蓄力</span><b id="charge1"></b></div>
+        <div id="statusChips1" class="chips"></div>
+        <div class="card-box skill-card">
+          <div class="card-title">主动技能</div>
+          <div class="card-name" id="skillName1"></div>
+          <div class="card-desc" id="skillDesc1"></div>
+        </div>
+        <div class="card-box hand">
+          <div class="card-title">技能手牌</div>
+          <div class="card-name" id="handName1"></div>
+          <div class="card-desc" id="handDesc1"></div>
+        </div>
+      </div>
+    </main>
+
+    <section class="log-section">
+      <h3>📜 战斗日志</h3>
+      <div id="battleLog" class="battle-log"></div>
+    </section>
+  </section>
+
+  <!-- ========== 开局挑选角色 ========== -->
+  <div id="pickPanel" class="gameover pick-overlay hidden">
+    <div class="gameover-box pick-box">
+      <h2 class="pick-title">🎭 选择你的角色</h2>
+      <p class="pick-hint">从随机三名角色中挑选一位出战<span id="pickCountdown"></span></p>
+      <div id="pickCards" class="pick-cards"></div>
+      <p class="pick-status" id="pickStatus"></p>
+      <button id="btnPickSurrender" class="btn btn-small btn-danger pick-surrender">🏳️ 投降退出</button>
+    </div>
+  </div>
+
+  <!-- ========== 结算 ========== -->
+  <div id="gameover" class="gameover hidden">
+    <div id="confetti" class="confetti"></div>
+    <div class="gameover-box">
+      <div id="winnerBanner" class="winner-banner">🏆</div>
+      <div id="winnerText" class="winner-text"></div>
+      <div class="gameover-btns">
+        <button id="btnRestart" class="btn btn-primary">再来一局</button>
+        <button id="btnBack" class="btn">返回大厅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 玩法说明 ========== -->
+  <div id="helpModal" class="help-modal hidden">
+    <div class="help-box">
+      <div class="help-head">
+        <h2>📖 玩法说明</h2>
+        <button id="btnCloseHelp" class="btn btn-small">✕ 关闭</button>
+      </div>
+      <div class="help-body">
+        <div class="help-section">
+          <h3>🎮 对局流程</h3>
+          <ol>
+            <li><b>选角</b>：开局双方各从随机 3 名角色中挑选 1 名出战，并随机获得 1 张一次性技能手牌。</li>
+            <li><b>猜拳</b>：每回合 15 秒内出石头/剪刀/布；双方都出拳立即结算，超时未出拳者本回合判负（对方获得行动权）。</li>
+            <li><b>行动</b>：猜拳胜者获得行动权（败者本回合无法操作），可三选一。</li>
+            <li><b>胜负</b>：一方血量归零后，先结算亡语复活、反咬等死亡效果，再判定胜负。</li>
+          </ol>
+        </div>
+        <div class="help-section">
+          <h3>⚔️ 三种行动</h3>
+          <p>⚔️ <b>普通攻击</b>：造成等于攻击力的伤害，先扣护盾再扣血。</p>
+          <p>✨ <b>释放技能</b>：<b>主动技能</b>需在行动阶段主动释放；<b>被动技能</b>自动触发、无需释放（技能按钮会禁用）。</p>
+          <p>🃏 <b>使用手牌</b>：一次性技能卡，用完即销毁。</p>
+        </div>
+        <div class="help-section">
+          <h3>🎭 角色一览</h3>
+          <p>🐻 <b>臭狗熊</b>：100 血 30 攻，猜拳获胜后可选「🔋 蓄力跳过」蓄力 +1；满 3 层前无法攻击，普通攻击或熊掌释放后蓄力清零。</p>
+          <p>🐷 <b>大猪</b>：主动技能贪吃获得半血护盾（上限 20）。</p>
+          <p>🐕 <b>老狗</b>：主动技能嗜血使攻击力 +50%（向下取整），越打越强。</p>
+          <p>🧢 <b>伟哥</b>：被动技能——每次猜拳平局自动叠 1 层帽子（每层挡 5 伤），被攻击后清空，无需主动释放。</p>
+          <p>🦐 <b>帝皇虾</b>：被动技能——死亡自动触发猜拳，<b>平局或获胜均可复活</b>（仅落败阵亡）；复活后攻击 +5、最大生命 -5、满血复活。</p>
+          <p>💨 <b>翔王</b>：主动技能扩散使敌攻击 -1（最低 1）、生命 -3（绕过护盾），可叠加。</p>
+          <p>🥷 <b>陈道生</b>：主动技能催眠使敌方嗜睡、攻击力减半（可叠加、最低 1）；被动<b>斩杀</b>——敌方血量低于 20 时普通攻击直接斩杀。</p>
+          <p>👨‍🏫 <b>找史君</b>：猜拳获胜拖堂<b>蓄力</b>+1；蓄满 3 次释放<b>拖堂</b>——使对方狂躁（攻击+5、血量 -70%），<b>整局仅一次</b>。</p>
+        </div>
+        <div class="help-section">
+          <h3>🃏 技能手牌</h3>
+          <p>🦷 反咬：死亡时反击，击杀对方直接判胜 ｜ 🍑 桃子：回一半血 ｜ ⚔️ 拔剑：清敌方护盾 ｜ 🧼 净化：清自身所有负面效果（脏东西/嗜睡/狂躁）并回补攻击。</p>
+        </div>
+        <div class="help-section">
+          <h3>💡 小贴士</h3>
+          <p>· 行动阶段 15 秒超时会自动跳过，抓紧时间！</p>
+          <p>· 状态含义：🎩 帽子 = 挡伤害 ｜ 🤢 脏东西 = 攻击降低 ｜ 😴 嗜睡 = 攻击减半 ｜ 😡 狂躁 = 攻击+5、血量-70% ｜ 🔋 蓄力 = 熊/拖堂专属 ｜ 🛡 护盾 = 优先挡伤害。</p>
+          <p>· 想再来一局？结束后点「再来一局」，对方同意即自动开局；对方拒绝则退回大厅。</p>
+          <p>· 想整活？点右上角「😈 嘲讽」，发出的预设台词对方也能看到。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 技能 / 手牌详情弹窗 ========== -->
+  <div id="infoModal" class="help-modal hidden">
+    <div class="confirm-box info-box">
+      <div id="infoIcon" class="confirm-icon">✨</div>
+      <h2 id="infoTitle" class="info-title">技能</h2>
+      <p id="infoDesc" class="info-desc"></p>
+      <div class="confirm-btns">
+        <button id="infoClose" class="btn btn-primary">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 猜拳结果弹窗 ========== -->
+  <div id="rpsModal" class="rps-modal hidden">
+    <div class="rps-modal-box">
+      <div id="rpsModalTitle" class="rps-modal-title">🏆 你获胜！</div>
+      <div id="rpsModalDesc" class="rps-modal-desc">获得行动权，请选择行动</div>
+    </div>
+  </div>
+
+  <!-- ========== 投降确认弹窗 ========== -->
+  <div id="confirmModal" class="help-modal hidden">
+    <div class="confirm-box">
+      <div class="confirm-icon">🏳️</div>
+      <h2 id="confirmTitle">确定要投降吗？</h2>
+      <p id="confirmDesc">认输后本局立即结束，对方直接获胜。</p>
+      <div class="confirm-btns">
+        <button id="confirmOk" class="btn btn-primary">确定投降</button>
+        <button id="confirmCancel" class="btn">再想想</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== Toast ========== -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- 战斗特效层（全屏覆盖，指针穿透） -->
+  <div id="fxLayer" class="fx-layer"></div>
+
+  <script src="/static/js/audio.js"></script>
+  <script src="/static/js/fx.js"></script>
+  <script src="/static/js/game.js"></script>
+</body>
+</html>

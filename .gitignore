@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Claude Code
+.claude/
+
+# 大型第三方工具二进制(跨网络联机用,需自行下载 cloudflared)
+.tools/
+
+# 运行时自动生成的对局统计(不纳入版本控制)
+data/stats.json

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>动物杀 · 管理后台</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="admin-wrap">
+    <h1>🛠️ 动物杀 · 管理后台</h1>
+    <p>角色与技能手牌完整增删改查，修改即时保存至本地 JSON 文件，新建对局生效。</p>
+
+    <!-- ============ 角色管理 ============ -->
+    <section class="admin-section">
+      <h2>🎭 角色管理</h2>
+
+      <form id="charForm" class="form-grid">
+        <label>ID（唯一，英文）<input name="id" placeholder="my_hero"></label>
+        <label>名称<input name="name" required></label>
+        <label>最大生命值（≥1）<input name="max_hp" type="number" min="1" required></label>
+        <label>基础攻击力（≥0）<input name="base_attack" type="number" min="0" required></label>
+        <label>技能行为
+          <select name="skill_id" id="charSkillSelect"></select>
+        </label>
+        <label>技能名称<input name="skill_name" required></label>
+        <label class="full">技能描述<textarea name="skill_description" required></textarea></label>
+        <div class="full form-actions">
+          <button type="submit" class="btn btn-primary">新增角色</button>
+          <button type="button" id="charFormReset" class="btn">重置</button>
+        </div>
+      </form>
+
+      <table class="admin-table" id="charTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>名称</th><th>血量</th><th>攻击</th><th>技能</th><th>描述</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ============ 技能手牌管理 ============ -->
+    <section class="admin-section">
+      <h2>🃏 技能手牌管理</h2>
+
+      <form id="cardForm" class="form-grid">
+        <label>ID（唯一，英文）<input name="id" placeholder="my_card"></label>
+        <label>名称<input name="name" required></label>
+        <label>效果行为
+          <select name="effect_id" id="cardEffectSelect"></select>
+        </label>
+        <label class="full">描述<textarea name="description" required></textarea></label>
+        <div class="full form-actions">
+          <button type="submit" class="btn btn-primary">新增手牌</button>
+          <button type="button" id="cardFormReset" class="btn">重置</button>
+        </div>
+      </form>
+
+      <table class="admin-table" id="cardTable">
+        <thead>
+          <tr>
+            <th>ID</th><th>名称</th><th>效果</th><th>描述</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <p class="hint">
+      💡 提示：技能行为（skill_id / effect_id）必须落在引擎已实现的能力内，否则无法在对局中生效。
+      现有角色技能：bear_paw(熊掌) / greedy(贪吃) / bloodthirst(嗜血) / wear_hat(戴帽) / last_word(亡语) / spread(扩散) / hypnosis(催眠) / drag_class(拖堂)；
+      现有手牌效果：counter_bite(反咬) / peach(桃子) / draw_sword(拔剑) / purify(净化)。
+    </p>
+  </div>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

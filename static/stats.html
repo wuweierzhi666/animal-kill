@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>动物杀 · 对局统计</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="stats-wrap">
+    <header class="stats-header">
+      <h1>📊 对局数据统计</h1>
+      <div class="stats-actions">
+        <a class="btn btn-small" href="/">← 返回大厅</a>
+        <button id="btnRefresh" class="btn btn-small">🔄 刷新</button>
+        <button id="btnReset" class="btn btn-small btn-danger">🗑 清空</button>
+      </div>
+    </header>
+    <p class="stats-hint">统计数据保存在本机服务器（data/stats.json），本服务器上所有对局累计。</p>
+
+    <section class="totals">
+      <div class="total-card"><div id="totalMatches" class="total-num">0</div><div class="total-label">总对局</div></div>
+      <div class="total-card"><div id="totalTies" class="total-num">0</div><div class="total-label">平局</div></div>
+      <div class="total-card"><div id="totalPicks" class="total-num">0</div><div class="total-label">角色出场</div></div>
+    </section>
+
+    <section class="stats-section">
+      <h2>🎭 角色胜率 / 使用率</h2>
+      <div id="charStats" class="char-stats"></div>
+    </section>
+
+    <section class="stats-section">
+      <h2>🕘 最近对局</h2>
+      <div id="recentList" class="recent-list"></div>
+    </section>
+  </div>
+
+  <script src="/static/js/stats.js"></script>
+</body>
+</html>

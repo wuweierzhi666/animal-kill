@@ -1,0 +1,32 @@
+{
+  "skill_cards": [
+    {
+      "id": "counter_bite",
+      "name": "反咬",
+      "effect_id": "counter_bite",
+      "description": "持有者死亡时触发，对敌方造成自身当前攻击力等额伤害。若该伤害直接击杀敌方，持有者直接判定对局胜利。整局仅可触发一次。",
+      "params": {}
+    },
+    {
+      "id": "peach",
+      "name": "桃子",
+      "effect_id": "peach",
+      "description": "立即恢复自身最大生命值一半血量，血量不可超出上限。",
+      "params": {}
+    },
+    {
+      "id": "draw_sword",
+      "name": "拔剑",
+      "effect_id": "draw_sword",
+      "description": "立即清除敌方所有护盾值。",
+      "params": {}
+    },
+    {
+      "id": "purify",
+      "name": "净化",
+      "effect_id": "purify",
+      "description": "立即清除自身所有负面Debuff状态。",
+      "params": {}
+    }
+  ]
+}

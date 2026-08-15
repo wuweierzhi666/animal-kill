@@ -1,0 +1,110 @@
+{
+  "characters": [
+    {
+      "id": "stinky_bear",
+      "name": "臭狗熊",
+      "max_hp": 100,
+      "base_attack": 30,
+      "skill_id": "bear_paw",
+      "skill_name": "熊掌",
+      "skill_description": "主动技能熊掌需满3层蓄力；猜拳获胜后可在行动阶段选择「蓄力跳过」主动蓄力+1（获胜不再自动蓄力）；满3层前无法普通攻击或释放熊掌，普通攻击或释放熊掌后蓄力清零",
+      "skill_params": {
+        "charge_required": 3
+      }
+    },
+    {
+      "id": "big_pig",
+      "name": "大猪",
+      "max_hp": 50,
+      "base_attack": 5,
+      "skill_id": "greedy",
+      "skill_name": "贪吃",
+      "skill_description": "获得护盾，护盾数值等于自身当前生命值向下取整一半",
+      "skill_params": {}
+    },
+    {
+      "id": "old_dog",
+      "name": "老狗",
+      "max_hp": 40,
+      "base_attack": 6,
+      "skill_id": "bloodthirst",
+      "skill_name": "嗜血",
+      "skill_description": "自身当前攻击力永久增加当前攻击力向下取整一半，可无限叠加",
+      "skill_params": {}
+    },
+    {
+      "id": "weige",
+      "name": "伟哥",
+      "max_hp": 45,
+      "base_attack": 6,
+      "skill_id": "wear_hat",
+      "skill_name": "戴帽",
+      "skill_description": "被动技能：每一次猜拳平局自动叠加一层帽子状态，每层帽子可抵挡5点伤害，可无限叠加；受到任意一次攻击后清空所有帽子层数（无需主动释放）",
+      "skill_params": {}
+    },
+    {
+      "id": "emperor_shrimp",
+      "name": "帝皇虾",
+      "max_hp": 20,
+      "base_attack": 5,
+      "skill_id": "last_word",
+      "skill_name": "亡语",
+      "skill_description": "被动技能：血量归零死亡时自动触发猜拳，猜拳获胜则复活；复活后攻击力+5、最大生命-5（最低锁定5）、当前血量恢复为新最大生命值的一半（无需主动释放）",
+      "skill_params": {}
+    },
+    {
+      "id": "king_xiang",
+      "name": "翔王",
+      "max_hp": 50,
+      "base_attack": 4,
+      "skill_id": "spread",
+      "skill_name": "扩散",
+      "skill_description": "对敌方施加脏东西负面Debuff，敌方攻击力永久减1、当前生命值减3，该效果可无限叠加",
+      "skill_params": {}
+    },
+    {
+      "id": "chen_daosheng",
+      "name": "陈道生",
+      "max_hp": 20,
+      "base_attack": 3,
+      "skill_id": "hypnosis",
+      "skill_name": "催眠",
+      "skill_description": "主动技能催眠：使敌方获得嗜睡效果，攻击力减半（向下取整），可无限叠加，攻击力最低不低于1；被动斩杀：敌方当前血量低于20时，发动普通攻击直接斩杀",
+      "skill_params": {
+        "execute_threshold": 20
+      }
+    },
+    {
+      "id": "zhao_shijun",
+      "name": "找史君",
+      "max_hp": 30,
+      "base_attack": 7,
+      "skill_id": "drag_class",
+      "skill_name": "拖堂",
+      "skill_description": "猜拳获胜时拖堂蓄力+1；蓄力满3次后可在行动阶段释放拖堂，使对方陷入狂躁（攻击力+5、当前血量减少70%），整局仅能使用一次",
+      "skill_params": {
+        "charge_required": 3
+      }
+    },
+    {
+      "id": "da_jiao",
+      "name": "大椒",
+      "max_hp": 40,
+      "base_attack": 5,
+      "skill_id": "firey_chili",
+      "skill_name": "火爆辣椒",
+      "skill_description": "被动技能：每一次猜拳平局都能对敌方造成 2 点伤害（可被护盾/帽子抵挡，无需主动释放）",
+      "skill_params": {}
+    },
+    {
+      "id": "big_sword",
+      "name": "大宝剑",
+      "max_hp": 15,
+      "base_attack": 25,
+      "skill_id": "gold_sword",
+      "skill_name": "金剑不倒",
+      "skill_description": "被动技能：普通攻击无视护盾与帽子直击生命；免疫脏东西/嗜睡/狂躁等负面效果（只攻不防，金剑不倒）",
+      "skill_params": {}
+    }
+  ]
+}
