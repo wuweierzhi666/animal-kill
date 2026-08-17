@@ -1,0 +1,14 @@
+# Render 一键部署配置（免费版）
+# 用法：Render 控制台 → New + → Blueprint → 选本仓库，其余自动完成。
+# 说明：
+# - 免费版 15 分钟无请求会休眠，下次打开冷启动约 30~60 秒，属正常现象；
+#   开局后双方 WebSocket 连接即算活跃，对局中不会掉线。
+# - 免费版无持久磁盘：后台对角色/手牌的修改、战绩统计在实例重启后重置
+#   （默认角色与手牌随仓库自带，不受影响）。
+services:
+  - type: web
+    name: animal-kill
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT

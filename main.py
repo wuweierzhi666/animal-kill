@@ -7,6 +7,8 @@
 
 from __future__ import annotations
 
+import os
+
 import uvicorn
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
@@ -226,4 +228,5 @@ async def ws_endpoint(websocket: WebSocket):
 
 if __name__ == "__main__":
     # 0.0.0.0 允许局域网内其他设备（手机/另一台电脑）通过本机 IP 接入对局
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # 云端平台（如 Render）通过 PORT 环境变量指定监听端口，本地默认 8000
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))
